@@ -50,6 +50,17 @@
                     </VerticalStackLayout>
                 </Border>
             </Grid>
+
+            <!-- Taller: Intents nativos (salientes y entrantes) -->
+            <Border Style="{StaticResource TarjetaBlanca}" Padding="18,14" Margin="0,-18,0,0">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnIntentsTapped" />
+                </Border.GestureRecognizers>
+                <Label Text="Intents nativos"
+                       FontSize="18" TextColor="{StaticResource TextoOscuro}"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center" />
+            </Border>
         </VerticalStackLayout>
 
         <!-- Ajustes / Mi cuenta -->
