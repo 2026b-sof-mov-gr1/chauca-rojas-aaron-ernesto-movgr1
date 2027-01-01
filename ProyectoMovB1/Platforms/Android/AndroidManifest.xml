@@ -1,6 +1,49 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-	<application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true"></application>
+	<application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true">
+
+		<!-- Activity principal (MainActivity.cs).
+		     singleTask: si la app ya está abierta, el Intent compartido llega por OnNewIntent
+		     a la misma instancia en lugar de crear otra. -->
+		<activity android:name="com.companyname.proyectomovb1.MainActivity"
+		          android:exported="true"
+		          android:theme="@style/Maui.SplashTheme"
+		          android:launchMode="singleTask"
+		          android:configChanges="orientation|screenSize|uiMode|screenLayout|smallestScreenSize|density">
+
+			<!-- Ícono en el launcher -->
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+
+			<!-- Receptor de Chismes: texto/enlaces desde el navegador, YouTube, WhatsApp... -->
+			<intent-filter android:label="Short Line EPN">
+				<action android:name="android.intent.action.SEND" />
+				<category android:name="android.intent.category.DEFAULT" />
+				<data android:mimeType="text/plain" />
+			</intent-filter>
+
+			<!-- Lector de Imágenes: fotos desde la Galería, Google Fotos... -->
+			<intent-filter android:label="Short Line EPN">
+				<action android:name="android.intent.action.SEND" />
+				<category android:name="android.intent.category.DEFAULT" />
+				<data android:mimeType="image/*" />
+			</intent-filter>
+		</activity>
+	</application>
+
+	<!-- Visibilidad de paquetes (Android 11+) para las apps que atienden nuestros Intents salientes. -->
+	<queries>
+		<intent>
+			<action android:name="android.intent.action.DIAL" />
+		</intent>
+		<intent>
+			<action android:name="android.media.action.IMAGE_CAPTURE" />
+		</intent>
+	</queries>
+
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 	<uses-permission android:name="android.permission.INTERNET" />
+	<!-- No se declara CAMERA: ACTION_IMAGE_CAPTURE delega en la cámara del sistema y no requiere permiso. -->
 </manifest>

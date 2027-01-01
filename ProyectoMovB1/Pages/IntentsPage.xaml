@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ProyectoMovB1.Controls"
+             x:Class="ProyectoMovB1.Pages.IntentsPage"
+             Title="Intents nativos">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="18" Padding="0,0,0,28">
+
+            <controls:Encabezado Titulo="Intents nativos" />
+
+            <!-- Pestañas: Acciones Salientes | Zonas de Recepción -->
+            <Border StrokeShape="RoundRectangle 24"
+                    Stroke="{StaticResource BordeTarjeta}"
+                    BackgroundColor="{StaticResource FondoChip}"
+                    Padding="4"
+                    Margin="20,0">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="4">
+                    <Button x:Name="TabSalientes" Grid.Column="0"
+                            Text="Salientes" FontAttributes="Bold" FontSize="16"
+                            CornerRadius="20" HeightRequest="42"
+                            Clicked="OnTabSalientesClicked" />
+                    <Button x:Name="TabEntrantes" Grid.Column="1"
+                            Text="Entrantes" FontAttributes="Bold" FontSize="16"
+                            CornerRadius="20" HeightRequest="42"
+                            Clicked="OnTabEntrantesClicked" />
+                </Grid>
+            </Border>
+
+            <!-- ================= MÓDULO: INTENTS SALIENTES ================= -->
+            <VerticalStackLayout x:Name="PanelSalientes" Padding="20,0" Spacing="14">
+
+                <Label Text="Llamador misterioso (ACTION_DIAL)"
+                       FontSize="18" FontAttributes="Bold"
+                       TextColor="{StaticResource AzulMarino}" />
+
+                <Border Style="{StaticResource Tarjeta}" Padding="16">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Teléfono" FontSize="15" TextColor="{StaticResource TextoSuave}" />
+                        <Border BackgroundColor="White"
+                                Stroke="{StaticResource BordeTarjeta}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="12,0">
+                            <Entry x:Name="TelefonoEntry"
+                                   Text="0987654321"
+                                   Placeholder="0987654321"
+                                   Keyboard="Telephone"
+                                   FontSize="18"
+                                   TextColor="{StaticResource TextoOscuro}" />
+                        </Border>
+                        <Button Text="Iniciar dial"
+                                Style="{StaticResource BotonPrincipal}"
+                                FontSize="18"
+                                Clicked="OnIniciarDialClicked" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Foto express (ACTION_IMAGE_CAPTURE)"
+                       FontSize="18" FontAttributes="Bold"
+                       TextColor="{StaticResource AzulMarino}"
+                       Margin="0,8,0,0" />
+
+                <Border Style="{StaticResource Tarjeta}" Padding="16">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                        <Border Grid.Column="0"
+                                WidthRequest="140" HeightRequest="140"
+                                BackgroundColor="White"
+                                Stroke="{StaticResource BordeTarjeta}"
+                                StrokeShape="RoundRectangle 12">
+                            <Grid>
+                                <Label x:Name="MiniaturaVaciaLabel"
+                                       Text="[Miniatura]"
+                                       TextColor="{StaticResource TextoSuave}"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                                <Image x:Name="MiniaturaImage" Aspect="AspectFill" />
+                            </Grid>
+                        </Border>
+                        <Button Grid.Column="1"
+                                Text="Tomar foto"
+                                Style="{StaticResource BotonPrincipal}"
+                                FontSize="18"
+                                VerticalOptions="Center"
+                                Clicked="OnTomarFotoClicked" />
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- ================= MÓDULO: INTENTS ENTRANTES ================= -->
+            <VerticalStackLayout x:Name="PanelEntrantes" Padding="20,0" Spacing="14" IsVisible="False">
+
+                <Border Style="{StaticResource Tarjeta}" Padding="14,10">
+                    <Label FontSize="15" TextColor="{StaticResource TextoOscuro}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Estado: " FontAttributes="Bold" />
+                                <Span x:Name="EstadoSpan" Text="Esperando datos externos..." />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </Border>
+
+                <Label Text="Texto recibido (text/plain)"
+                       FontSize="18" FontAttributes="Bold"
+                       TextColor="{StaticResource AzulMarino}" />
+
+                <Border Style="{StaticResource Tarjeta}" Padding="14" MinimumHeightRequest="80">
+                    <Label x:Name="TextoRecibidoLabel"
+                           Text="(sin texto)"
+                           FontSize="16"
+                           TextColor="{StaticResource TextoSuave}"
+                           LineBreakMode="WordWrap" />
+                </Border>
+
+                <Label Text="Imagen recibida (image/*)"
+                       FontSize="18" FontAttributes="Bold"
+                       TextColor="{StaticResource AzulMarino}" />
+
+                <Border Style="{StaticResource Tarjeta}" HeightRequest="280">
+                    <Grid>
+                        <Label x:Name="ImagenVaciaLabel"
+                               Text="Contenedor dinámico para imagen recibida"
+                               TextColor="{StaticResource TextoSuave}"
+                               HorizontalTextAlignment="Center"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               Margin="16" />
+                        <Image x:Name="ImagenRecibida" Aspect="AspectFit" Margin="8" />
+                    </Grid>
+                </Border>
+
+                <Label x:Name="UriLabel"
+                       FontSize="12"
+                       TextColor="{StaticResource TextoSuave}"
+                       LineBreakMode="CharacterWrap"
+                       IsVisible="False" />
+
+                <Label Text="Comparte un texto, enlace o foto desde otra app (Galería, Chrome, YouTube, WhatsApp) y elige Short Line EPN en la lista."
+                       FontSize="13"
+                       TextColor="{StaticResource TextoSuave}"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
